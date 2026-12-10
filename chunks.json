@@ -1,0 +1,54 @@
+{
+  "files": {
+    "index.data": {
+      "parts": [
+        "index.data.000",
+        "index.data.001",
+        "index.data.002",
+        "index.data.003",
+        "index.data.004",
+        "index.data.005",
+        "index.data.006",
+        "index.data.007",
+        "index.data.008",
+        "index.data.009",
+        "index.data.010",
+        "index.data.011",
+        "index.data.012",
+        "index.data.013",
+        "index.data.014",
+        "index.data.015",
+        "index.data.016",
+        "index.data.017",
+        "index.data.018",
+        "index.data.019",
+        "index.data.020",
+        "index.data.021"
+      ],
+      "size": 424538612,
+      "type": "application/octet-stream",
+      "sha256": "d0ebbfd41a45fdcc62be71437eb5a119c7d0b352321fcbdaec4be1fea4630243"
+    },
+    "aggretsuko-runtime-wallet-1.wasm": {
+      "parts": [
+        "aggretsuko-runtime-wallet-1.wasm.000",
+        "aggretsuko-runtime-wallet-1.wasm.001",
+        "aggretsuko-runtime-wallet-1.wasm.002",
+        "aggretsuko-runtime-wallet-1.wasm.003",
+        "aggretsuko-runtime-wallet-1.wasm.004",
+        "aggretsuko-runtime-wallet-1.wasm.005",
+        "aggretsuko-runtime-wallet-1.wasm.006",
+        "aggretsuko-runtime-wallet-1.wasm.007",
+        "aggretsuko-runtime-wallet-1.wasm.008",
+        "aggretsuko-runtime-wallet-1.wasm.009",
+        "aggretsuko-runtime-wallet-1.wasm.010",
+        "aggretsuko-runtime-wallet-1.wasm.011",
+        "aggretsuko-runtime-wallet-1.wasm.012",
+        "aggretsuko-runtime-wallet-1.wasm.013"
+      ],
+      "size": 271231681,
+      "type": "application/wasm",
+      "sha256": "7bb8e6e720aca56339d90de85e6ee9b25a7c373c39e278858f492f947a4b687d"
+    }
+  }
+}

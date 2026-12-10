@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head><script>window.UB_NATIVE_DPR=window.devicePixelRatio;window.UB_QUALITY_OWNS_LAYOUT=true</script><script>window.UB_ASPECT=[0.5625,0.5625]</script><script>window.UB_TITLE="Aggretsuko"</script><script src="pages-chunks.js"></script><script src="unibridge_shims.js"></script><script src="unibridge_intro.js"></script>
+<meta charset="utf-8">
+<meta name="aggretsuko-visual-build" content="20261210-balanced-175-r2">
+<script src="aggretsuko_quality.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aggretsuko</title>
+
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#ddd;font:13px/1.4 ui-monospace,monospace}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  html,body{background:#000;overflow:hidden}
+  canvas{position:fixed;display:block;max-width:none;max-height:none;margin:0;background:#000;outline:0;image-rendering:auto}
+  pre#log{height:22%;margin:0;padding:6px 8px;overflow:auto;background:#161616;border-top:1px solid #333}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  <pre id="log"></pre>
+</div>
+<script>
+  var logEl = document.getElementById('log');
+  var canvas = document.getElementById('canvas');
+  /* the log is also kept in localStorage: if the tab freezes and has to be closed, the next load shows it */
+  var KEY = 'androidrecomp-log', saved = [];
+  try {
+    var prev = localStorage.getItem(KEY);
+    if (prev) logEl.textContent = '----- log of the previous run (it did not finish cleanly) -----\n' + prev +
+                                  '\n----- new run -----\n';
+  } catch (e) {}
+  /* batched: a chatty game would otherwise rewrite the whole log pane and localStorage on every line (80% of the page thread) */
+  var pendingLog = [], logTimer = 0;
+  function flushLog() {
+    logTimer = 0; if (!pendingLog.length) return;
+    var chunk = pendingLog.join('\n') + '\n'; pendingLog = [];
+    var t = logEl.textContent + chunk; if (t.length > 60000) t = t.slice(-40000);
+    logEl.textContent = t; logEl.scrollTop = logEl.scrollHeight;
+    try { localStorage.setItem(KEY, saved.join('\n')); } catch (e) {}
+  }
+  function addLog(t) {
+    saved.push(t); if (saved.length > 400) saved.splice(0, 100);
+    if (pendingLog.length < 2000) pendingLog.push(t);
+    if (!logTimer) logTimer = setTimeout(flushLog, 500);
+  }
+  var cssW = 1, cssH = 1, pxW = 1, pxH = 1;
+  var rzT;
+  function layCanvas() {
+    var w = Math.floor(Math.min(innerWidth, innerHeight * 9/16));
+    var h = Math.floor(Math.min(innerHeight, innerWidth * 16/9));
+    if (!w || !h) return;
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
+    canvas.style.left = Math.floor((innerWidth - w)/2) + "px";
+    canvas.style.top = Math.floor((innerHeight - h)/2) + "px";
+    cssW = w; cssH = h;
+  }
+  layCanvas();
+  var size = window.__ubQuality.dimensions(cssW, cssH);
+  if (size) { canvas.width = pxW = size.width; canvas.height = pxH = size.height; }
+  // Unity’s guest surface is initialized once. Resizing the backing buffer after
+  // start clips the old viewport, so browser resize changes the CSS box only.
+  window.__ubQuality.lock();
+  window.addEventListener('resize', function () { clearTimeout(rzT); rzT=setTimeout(layCanvas,60); });
+
+  /* ---- input: pointer (mouse+touch unified) and keyboard -> exported C. Coords are mapped to surface pixels.
+   * Action codes match the Android/Titan native: 0 down, 1 up, 3 move. */
+  function sendPointer(action, e, id) {
+    var rect = canvas.getBoundingClientRect();
+    var sx = pxW / (rect.width || 1), sy = pxH / (rect.height || 1);
+    var x = Math.round((e.clientX - rect.left) * sx), y = Math.round((e.clientY - rect.top) * sy);
+    try { if (Module._arecomp_input_pointer) Module._arecomp_input_pointer(action, x, y, id | 0); } catch (err) {}
+  }
+  var downId = -1;
+  canvas.addEventListener('pointerdown', function (e) { canvas.focus(); downId = e.pointerId; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} sendPointer(0, e, e.pointerId); e.preventDefault(); });
+  canvas.addEventListener('pointermove', function (e) { if (e.pointerId === downId || e.pressure > 0 || e.buttons) sendPointer(3, e, e.pointerId); });
+  function up(e) { if (e.pointerId === downId) downId = -1; sendPointer(1, e, e.pointerId); }
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('keydown', function (e) { try { if (Module._arecomp_input_key) Module._arecomp_input_key(1, e.keyCode); } catch (x) {} });
+  canvas.addEventListener('keyup', function (e) { try { if (Module._arecomp_input_key) Module._arecomp_input_key(0, e.keyCode); } catch (x) {} });
+  canvas.style.touchAction = 'none';
+  var crashed = false;
+  window.addEventListener('beforeunload', function () { if (!crashed) try { localStorage.removeItem(KEY); } catch (e) {} });
+  function crash(what) {
+    if (crashed) return; crashed = true;
+    addLog('[web] ERROR: ' + what);
+    try { if (Module._arecomp_dump_recent) Module._arecomp_dump_recent(); } catch (e) {}
+    try { addLog('[web] frames rendered before the error: ' + Module._arecomp_frame_count()); } catch (e) {}
+    addLog('[web] copy this whole log and send it');
+  }
+  window.addEventListener('error', function (e) { crash((e.error && e.error.stack) || e.message); });
+  window.addEventListener('unhandledrejection', function (e) { crash((e.reason && e.reason.stack) || String(e.reason)); });
+  var DEBUG = new URLSearchParams(location.search).get('debug') === '1';
+  var startupDiagnostics = true;
+  var verbose = /^\[(?:read|file|jni|java|trace|unityjava|threads|mm|glbatch|io)\]/i;
+  function output(t, warning) {
+    t = String(t);
+    if (!DEBUG && !startupDiagnostics && verbose.test(t) && !/\b(?:ERROR|fatal|Exception|crash)\b/i.test(t)) return;
+    if (warning) console.warn(t); else console.log(t);
+    addLog(t);
+  }
+  var Module = {
+    canvas: canvas,
+    print: function (t) { output(t, false); },
+    printErr: function (t) { output(t, true); },
+    onAbort: function (w) { crash('abort: ' + w); },
+  };
+  /* heartbeat: says whether frames keep coming (if the tab freezes, the last log line is where it got stuck) */
+  var lastFrames = -1, still = 0;
+  setInterval(function () {
+    if (crashed || !Module._arecomp_frame_count) return;
+    var f; try { f = Number(Module._arecomp_frame_count()); } catch (e) { return; }   /* not ready yet */
+    if (f >= 300) startupDiagnostics = false;
+    if (DEBUG) document.title = 'Aggretsuko · frame ' + f;
+    if (f === lastFrames && f > 0) { if (++still === 5) addLog('[web] no new frame for 5 s (frame ' + f + ')'); }
+    else still = 0;
+    lastFrames = f;
+  }, 1000);
+</script>
+<p id="pages-error" role="alert" hidden style="position:fixed;z-index:2147483647;inset:20px auto auto 20px;max-width:min(75vw,560px);background:#161616;padding:16px;color:white"></p>
+<script src="pages-start.js"></script>
+</body>
+</html>
