@@ -29,26 +29,26 @@
       "type": "application/octet-stream",
       "sha256": "d0ebbfd41a45fdcc62be71437eb5a119c7d0b352321fcbdaec4be1fea4630243"
     },
-    "aggretsuko-runtime-wallet-1.wasm": {
+    "aggretsuko-runtime-font-2.wasm": {
       "parts": [
-        "aggretsuko-runtime-wallet-1.wasm.000",
-        "aggretsuko-runtime-wallet-1.wasm.001",
-        "aggretsuko-runtime-wallet-1.wasm.002",
-        "aggretsuko-runtime-wallet-1.wasm.003",
-        "aggretsuko-runtime-wallet-1.wasm.004",
-        "aggretsuko-runtime-wallet-1.wasm.005",
-        "aggretsuko-runtime-wallet-1.wasm.006",
-        "aggretsuko-runtime-wallet-1.wasm.007",
-        "aggretsuko-runtime-wallet-1.wasm.008",
-        "aggretsuko-runtime-wallet-1.wasm.009",
-        "aggretsuko-runtime-wallet-1.wasm.010",
-        "aggretsuko-runtime-wallet-1.wasm.011",
-        "aggretsuko-runtime-wallet-1.wasm.012",
-        "aggretsuko-runtime-wallet-1.wasm.013"
+        "aggretsuko-runtime-font-2.wasm.000",
+        "aggretsuko-runtime-font-2.wasm.001",
+        "aggretsuko-runtime-font-2.wasm.002",
+        "aggretsuko-runtime-font-2.wasm.003",
+        "aggretsuko-runtime-font-2.wasm.004",
+        "aggretsuko-runtime-font-2.wasm.005",
+        "aggretsuko-runtime-font-2.wasm.006",
+        "aggretsuko-runtime-font-2.wasm.007",
+        "aggretsuko-runtime-font-2.wasm.008",
+        "aggretsuko-runtime-font-2.wasm.009",
+        "aggretsuko-runtime-font-2.wasm.010",
+        "aggretsuko-runtime-font-2.wasm.011",
+        "aggretsuko-runtime-font-2.wasm.012",
+        "aggretsuko-runtime-font-2.wasm.013"
       ],
-      "size": 271231681,
+      "size": 271233238,
       "type": "application/wasm",
-      "sha256": "7bb8e6e720aca56339d90de85e6ee9b25a7c373c39e278858f492f947a4b687d"
+      "sha256": "2e8990633743f7f6547ab1be8aee73b5dd04a19065dd810b850a24dea431d797"
     }
   }
 }

@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: /Volumes/UBBuildAggretsuko/tmp/tmpdjarqkj4.js
+// include: /Volumes/UBBuildAggretsuko/tmp/tmpd8lwfkai.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/currency/linked/index.data";
+    var PACKAGE_NAME = "/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/font-repair/linked/index.data";
     var REMOTE_PACKAGE_BASE = "index.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -152,9 +152,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/currency/linked/index.data");
+        Module["removeRunDependency"]("datafile_/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/font-repair/linked/index.data");
       }
-      Module["addRunDependency"]("datafile_/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/currency/linked/index.data");
+      Module["addRunDependency"]("datafile_/Volumes/UBBuildAggretsuko/games/aggretsuko/diagnostics/font-repair/linked/index.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -2566,7 +2566,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: /Volumes/UBBuildAggretsuko/tmp/tmpdjarqkj4.js
+// end include: /Volumes/UBBuildAggretsuko/tmp/tmpd8lwfkai.js
 // include: /Volumes/UBBuildAggretsuko/games/aggretsuko/androidrecomp/obj/build_info.js
 Error.stackTraceLimit = 400;
 
@@ -2915,7 +2915,7 @@ function postRun() {
 var wasmBinaryFile;
 
 function findWasmBinary() {
-  return locateFile("aggretsuko-runtime-wallet-1.wasm");
+  return locateFile("aggretsuko-runtime-font-2.wasm");
 }
 
 function getBinarySync(file) {
@@ -11379,7 +11379,7 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, pthreadCreateProxied, ___syscall_chdir, ___syscall_dup, ___syscall_dup3, ___syscall_faccessat, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_ftruncate64, ___syscall_getcwd, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_poll, ___syscall_poll_nonblocking, ___syscall_readlinkat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_umask, ___syscall_unlinkat, __emscripten_webgl_create_context_proxied, _ar_net_cancel, _ar_net_result, _ar_net_start, getCanvasSizeMainThread, _environ_get, _environ_sizes_get, _fd_close, _fd_fdstat_get, _fd_pread, _fd_pwrite, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  106697864: () => {
+  106697880: () => {
     FS.mkdir("/persist");
     FS.mount(IDBFS, {}, "/persist");
     FS.syncfs(true, function(err) {

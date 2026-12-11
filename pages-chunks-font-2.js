@@ -48,8 +48,8 @@
     const url = new URL(input instanceof Request ? input.url : input, document.baseURI);
     if (url.origin !== base.origin) throw new TypeError("Offline build: cross-origin request disabled");
     if (url.pathname !== new URL("index.data", base).pathname &&
-        url.pathname !== new URL("aggretsuko-runtime-wallet-1.wasm", base).pathname) return get(input, options);
-    manifest ||= get(new URL("chunks.json", base)).then(async r => {
+        url.pathname !== new URL("aggretsuko-runtime-font-2.wasm", base).pathname) return get(input, options);
+    manifest ||= get(new URL("chunks-font-2.json", base)).then(async r => {
       if (!r.ok) throw new Error("chunks.json: HTTP " + r.status);
       const m = (await r.json()).files;
       window.__ubProg = {done: 0, total: Object.values(m).reduce((n, f) => n + f.size, 0)};

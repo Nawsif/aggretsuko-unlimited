@@ -32,7 +32,7 @@
     sessionStorage.removeItem(retryKey);
     Module.offlinePages = true;
     const script = document.createElement("script");
-    script.src = new URL("aggretsuko-runtime-wallet-1.js", base);
+    script.src = new URL("aggretsuko-runtime-font-2.js", base);
     script.onerror = () => showError(new Error("Couldn't load the game runtime."));
     document.body.append(script);
   })().catch(showError);
